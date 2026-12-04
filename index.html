@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f8f5">
+    <meta name="description" content="Less deciding, more living. Get a thoughtful, fun recommendation for what to wear, eat, watch, do, or anything else.">
+    <meta property="og:title" content="NO THINK — Less deciding, more living">
+    <meta property="og:description" content="Tell us what you're stuck on. We'll make the call.">
+    <meta property="og:type" content="website">
+    <title>NO THINK — Less deciding, more living</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%23c9f277'/%3E%3Ctext x='50' y='68' text-anchor='middle' font-size='62' font-family='sans-serif' font-weight='700' fill='%231c2118'%3E n %3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="./style.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="No Think home">
+        <span class="brand-mark">n<span>.</span></span>
+        <span>NO THINK</span>
+      </a>
+      <div class="topbar-right">
+        <span class="online-note"><span class="live-dot"></span><span data-i18n="ready">READY WHEN YOU ARE</span></span>
+        <button class="language-switch" id="languageSwitch" type="button" aria-label="Switch language">한국어</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="headline">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-icon">✳</span><span data-i18n="eyebrow">YOUR PERSONAL DECISION SHORTCUT</span></div>
+          <h1 id="headline" data-i18n="headline">Too lazy to decide?<br><span>We've got you.</span></h1>
+          <p class="hero-description" data-i18n="description">From what to wear to what to eat. Less thinking, more living.</p>
+        </div>
+        <div class="hero-sticker" aria-hidden="true">
+          <span class="sticker-star">✳</span>
+          <span class="sticker-word" data-i18n="sticker">YOU<br>DO YOU</span>
+          <span class="sticker-arrow">↘</span>
+        </div>
+      </section>
+
+      <section class="category-section" aria-labelledby="categoryHeading">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker" data-i18n="stepOne">FIRST THINGS FIRST</p>
+            <h2 id="categoryHeading" data-i18n="choosePrompt">What's on your mind?</h2>
+          </div>
+          <span class="step-badge"><span>01</span> / 02</span>
+        </div>
+
+        <div class="category-grid" id="categoryGrid">
+          <a class="category-card" href="?category=wear" data-category="wear">
+            <span class="category-icon icon-lilac">👕</span>
+            <span class="category-text"><span class="category-title" data-i18n="wear">What to wear</span><span class="category-subtitle" data-i18n="wearSub">Get dressed, stress less</span></span>
+            <span class="category-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="category-card" href="?category=eat" data-category="eat">
+            <span class="category-icon icon-peach">🍜</span>
+            <span class="category-text"><span class="category-title" data-i18n="eat">What to eat</span><span class="category-subtitle" data-i18n="eatSub">The eternal question</span></span>
+            <span class="category-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="category-card" href="?category=do" data-category="do">
+            <span class="category-icon icon-yellow">🎮</span>
+            <span class="category-text"><span class="category-title" data-i18n="do">What to do</span><span class="category-subtitle" data-i18n="doSub">Make today count</span></span>
+            <span class="category-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="category-card" href="?category=watch" data-category="watch">
+            <span class="category-icon icon-blue">🎬</span>
+            <span class="category-text"><span class="category-title" data-i18n="watch">What to watch</span><span class="category-subtitle" data-i18n="watchSub">Find your next favorite</span></span>
+            <span class="category-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="category-card" href="?category=buy" data-category="buy">
+            <span class="category-icon icon-pink">🛍️</span>
+            <span class="category-text"><span class="category-title" data-i18n="buy">What to buy</span><span class="category-subtitle" data-i18n="buySub">A little treat, perhaps?</span></span>
+            <span class="category-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="category-card category-card-any" href="?category=anything" data-category="anything">
+            <span class="category-icon icon-green">✳️</span>
+            <span class="category-text"><span class="category-title" data-i18n="anything">Decide for me</span><span class="category-subtitle" data-i18n="anythingSub">Anything. Literally.</span></span>
+            <span class="category-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="decision-panel" id="decisionPanel" aria-live="polite" hidden>
+        <div class="panel-topline">
+          <p class="section-kicker" data-i18n="stepTwo">MAKE IT YOURS</p>
+          <button class="text-button" id="closePanel" type="button"><span aria-hidden="true">×</span> <span data-i18n="close">Close</span></button>
+        </div>
+        <div id="setupView">
+          <div class="panel-heading-row">
+            <div>
+              <h2 id="panelTitle"></h2>
+              <p class="panel-description" id="panelDescription"></p>
+            </div>
+            <span class="step-badge"><span>02</span> / 02</span>
+          </div>
+          <div id="preferencesWrap" class="preferences-wrap" hidden>
+            <p class="preference-label" data-i18n="optional">A FEW CLUES (TOTALLY OPTIONAL)</p>
+            <div class="preference-list" id="preferenceList"></div>
+          </div>
+          <form id="decisionForm" class="decision-form">
+            <label class="sr-only" for="customPrompt" data-i18n="inputLabel">Add a little context</label>
+            <input id="customPrompt" type="text" maxlength="160" autocomplete="off" data-i18n-placeholder="inputPlaceholder" placeholder="Add a little context (optional)">
+            <button class="decide-button" type="submit"><span data-i18n="decide">Make the call</span><span aria-hidden="true">↗</span></button>
+          </form>
+          <p class="privacy-note"><span aria-hidden="true">↳</span> <span data-i18n="privacy">No sign-up. Your choices stay on this device.</span></p>
+        </div>
+        <div id="loadingView" class="loading-view" hidden>
+          <span class="loading-spark" aria-hidden="true">✳</span>
+          <p data-i18n="thinking">Thinking this through...</p>
+        </div>
+        <div id="resultView" class="result-view" hidden>
+          <div class="result-label"><span class="result-confetti" aria-hidden="true">✳</span><span data-i18n="theCall">THE CALL IS IN</span></div>
+          <div class="result-main">
+            <span id="resultEmoji" class="result-emoji" aria-hidden="true"></span>
+            <div>
+              <p class="result-intro" data-i18n="yourMove">YOUR MOVE</p>
+              <h3 id="resultTitle"></h3>
+            </div>
+          </div>
+          <p id="resultReason" class="result-reason"></p>
+          <div class="action-tip"><span class="tip-icon">↳</span><div><span class="tip-label" data-i18n="makeItHappen">MAKE IT HAPPEN</span><p id="resultAction"></p></div></div>
+          <div class="result-actions">
+            <button class="love-button" id="loveButton" type="button"><span>♥</span> <span data-i18n="loveIt">I'm into it</span></button>
+            <button class="again-button" id="againButton" type="button"><span>↻</span> <span data-i18n="again">Try another</span></button>
+          </div>
+          <div class="share-actions">
+            <button class="share-button" id="shareButton" type="button"><span>↗</span> <span data-i18n="share">Share result</span></button>
+            <button class="share-button" id="imageButton" type="button"><span>▧</span> <span data-i18n="saveImage">Save image</span></button>
+            <button class="share-button" id="copyButton" type="button"><span>⧉</span> <span data-i18n="copyLink">Copy link</span></button>
+          </div>
+          <p class="share-status" id="shareStatus" role="status"></p>
+        </div>
+      </section>
+
+      <section class="freeform-section">
+        <div class="freeform-mark" aria-hidden="true">✳</div>
+        <div class="freeform-copy"><p class="section-kicker" data-i18n="wildcard">THE WILDCARD</p><h2 data-i18n="wildcardTitle">Got a very specific dilemma?</h2><p data-i18n="wildcardDescription">Tell us what's going on. We'll figure out the rest.</p></div>
+        <button class="freeform-button" id="freeformButton" type="button"><span data-i18n="askAnything">Ask anything</span><span aria-hidden="true">↗</span></button>
+      </section>
+
+      <section class="daily-section" aria-labelledby="dailyTitle">
+        <div class="daily-left">
+          <span class="daily-icon" aria-hidden="true">☀</span>
+          <div><p class="section-kicker" data-i18n="dailyPick">A LITTLE NUDGE FOR TODAY</p><h2 id="dailyTitle" data-i18n="dailyTitle">Today's pick</h2></div>
+        </div>
+        <div class="daily-right"><p id="dailySuggestion"></p><button id="dailyButton" type="button" aria-label="Try today's pick">↗</button></div>
+      </section>
+
+      <section class="history-section" id="historySection" hidden>
+        <div class="history-heading"><div><p class="section-kicker" data-i18n="recently">YOUR RECENT CALLS</p><h2 data-i18n="historyTitle">The shortlist</h2></div><button class="text-button" id="clearHistory" type="button" data-i18n="clear">Clear</button></div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="brand footer-brand" href="./"><span class="brand-mark">n<span>.</span></span><span>NO THINK</span></a>
+      <p data-i18n="footerLine">Good decisions. Zero overthinking.</p>
+      <span class="footer-year">© <span id="year"></span></span>
+    </footer>
+  </body>
+</html>
